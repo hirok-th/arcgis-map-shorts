@@ -1,0 +1,22 @@
+{
+  "_doc": "ค่าประจำช่องที่ล็อกแล้ว — ใช้กับทุกโปรเจกต์ใหม่อัตโนมัติ (amp.mjs new / memory.mjs apply). แก้ด้วย memory.mjs set key=value",
+  "channel_name": "",
+  "language": "th",
+  "defaults": { "aspect": "9:16", "duration_s": 72, "fps": 30 },
+  "voice": {
+    "voice_name": "ArcGIS Map Shorts - Thai Narrator",
+    "voice_id": "XIQF40QhaIi7gSvlD6pv",
+    "model_id": "eleven_v3",
+    "tempo": 1.30,
+    "tempo_locked_by_user": false,
+    "settings": null,
+    "persona_notes": ""
+  },
+  "imagery": { "terms_reviewed": false, "terms_reviewed_at": null, "terms_notes": "" },
+  "style": { "palette": {}, "motion_blur": null, "credit": null },
+  "captions": {},
+  "flag_defaults": { "mode": "fill_country", "min_s": 1.5, "max_s": 2.5, "fill_alpha": 0.8 },
+  "sfx": { "master_db": 0, "hook_impact": true },
+  "output_root": null,
+  "updated": null
+}

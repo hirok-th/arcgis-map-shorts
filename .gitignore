@@ -11,5 +11,5 @@ test-runs/
 **/audio/lines/
 .env
 *.log
-channel-memory/
+/channel-memory/
 .arcgis-map-shorts/

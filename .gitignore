@@ -1,0 +1,13 @@
+node_modules/
+test-runs/
+.agents/
+**/tests/out/
+# downloaded / generated at setup (npm run setup)
+.claude/skills/arcgis-map-shorts/assets/fonts/*.ttf
+.claude/skills/arcgis-map-shorts/assets/geodata/*.geojson
+.claude/skills/arcgis-map-shorts/assets/SOURCES.json
+.claude/skills/arcgis-map-shorts/assets/sfx/
+# project working dirs
+**/audio/lines/
+.env
+*.log

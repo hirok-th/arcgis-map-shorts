@@ -1,0 +1,516 @@
+{
+  "_doc": "MOCK",
+  "camera": [
+    {
+      "id": "K0",
+      "t": 0,
+      "center": [
+        102.2,
+        11.4
+      ],
+      "zoom": 6.6
+    },
+    {
+      "id": "K1",
+      "at": {
+        "line": "L1",
+        "phrase": "เรือลำนี้"
+      },
+      "center": "place:port",
+      "zoom": 9.6,
+      "hold": 1.2
+    },
+    {
+      "id": "K2",
+      "at": {
+        "line": "L2",
+        "phrase": "เส้นทาง"
+      },
+      "center": [
+        102.4,
+        11.4
+      ],
+      "zoom": 7,
+      "hold": 2
+    },
+    {
+      "id": "K3",
+      "at": {
+        "line": "L3",
+        "phrase": "ทำไม"
+      },
+      "center": [
+        100.98,
+        12.45
+      ],
+      "zoom": 9.4,
+      "rotation": 0,
+      "hold": 4.5
+    },
+    {
+      "id": "K4",
+      "at": {
+        "line": "L5",
+        "phrase": "เลยปากอ่าว"
+      },
+      "center": [
+        103.2,
+        10.6
+      ],
+      "zoom": 7.2,
+      "tilt": 28,
+      "hold": 2.5
+    },
+    {
+      "id": "K5",
+      "at": {
+        "line": "L6",
+        "phrase": "ทุกปี"
+      },
+      "center": [
+        106,
+        11
+      ],
+      "zoom": 4.4,
+      "hold": 2.5
+    },
+    {
+      "id": "K6",
+      "at": {
+        "line": "L7",
+        "phrase": "ท่าเดิม"
+      },
+      "center": "place:port",
+      "zoom": 9.2
+    }
+  ],
+  "events": [
+    {
+      "id": "boat_start",
+      "type": "object",
+      "at": {
+        "line": "L1",
+        "phrase": "เรือลำนี้"
+      },
+      "until": {
+        "line": "L2",
+        "phrase": "เส้นทาง"
+      },
+      "anchor": "place:port",
+      "params": {
+        "object": "boat",
+        "heading": 120
+      }
+    },
+    {
+      "id": "pin_port",
+      "type": "pin",
+      "at": {
+        "line": "L1",
+        "phrase": "เรือลำนี้",
+        "offset": 0.2
+      },
+      "dur": 2.4,
+      "anchor": "place:port",
+      "params": {
+        "label": "ท่าเรือ (จำลอง)",
+        "icon": "ship"
+      }
+    },
+    {
+      "id": "cnt_km",
+      "type": "counter",
+      "at": {
+        "line": "L1",
+        "phrase": "420"
+      },
+      "dur": 2.6,
+      "params": {
+        "from": 0,
+        "to": 420,
+        "unit": "กม.",
+        "label": "ระยะทาง (จำลอง)",
+        "pos": [
+          540,
+          430
+        ]
+      }
+    },
+    {
+      "id": "route",
+      "type": "route_draw",
+      "at": {
+        "line": "L2",
+        "phrase": "เส้นทาง"
+      },
+      "dur": 6.5,
+      "params": {
+        "path": "route",
+        "dashed": true,
+        "color": "#FF7FB8",
+        "approx_label": "แนวโดยประมาณ",
+        "rider": {
+          "object": "boat",
+          "size_px": 56
+        }
+      }
+    },
+    {
+      "id": "lift_island",
+      "type": "focus_lift",
+      "at": {
+        "line": "L2",
+        "phrase": "ชายฝั่ง"
+      },
+      "dur": 2.5,
+      "params": {
+        "area": "geodata:island",
+        "lift_px": 18,
+        "rise_s": 0.35
+      }
+    },
+    {
+      "id": "kh_area",
+      "type": "area_highlight",
+      "at": {
+        "line": "L2",
+        "phrase": "กัมพูชา"
+      },
+      "dur": 2.2,
+      "params": {
+        "country": "KH",
+        "fill_alpha": 0.12,
+        "dashed": true
+      }
+    },
+    {
+      "id": "q",
+      "type": "question_ring",
+      "at": {
+        "line": "L3",
+        "phrase": "ทำไม"
+      },
+      "dur": 2.2,
+      "anchor": "place:port"
+    },
+    {
+      "id": "pulse",
+      "type": "pulse_ring",
+      "at": {
+        "line": "L3",
+        "phrase": "น้ำขึ้น"
+      },
+      "dur": 1.6,
+      "anchor": "place:port"
+    },
+    {
+      "id": "scan",
+      "type": "scan",
+      "at": {
+        "line": "L3",
+        "phrase": "ต้องออกเรือ"
+      },
+      "dur": 1.8,
+      "params": {
+        "area": "geodata:island"
+      }
+    },
+    {
+      "id": "split",
+      "type": "split_cross_section",
+      "at": {
+        "line": "L4",
+        "phrase": "ภาพตัดข้าง"
+      },
+      "until": {
+        "line": "L4",
+        "phrase": "เมตร",
+        "edge": "end",
+        "offset": 0.6
+      },
+      "anchor": "place:port",
+      "params": {
+        "water": {
+          "level": 0.42,
+          "level_label": "น้ำขึ้นสูงสุด (จำลอง)"
+        },
+        "ground": {
+          "profile": [
+            [
+              0,
+              0.86
+            ],
+            [
+              0.3,
+              0.8
+            ],
+            [
+              0.55,
+              0.55
+            ],
+            [
+              0.7,
+              0.6
+            ],
+            [
+              1,
+              0.5
+            ]
+          ],
+          "layers": [
+            {
+              "offset": 0.08,
+              "color": "rgba(130,92,61,.35)",
+              "label": "ทรายชื้น"
+            }
+          ]
+        },
+        "items": [
+          {
+            "kind": "object",
+            "object": "boat",
+            "x": 0.4,
+            "on": "water",
+            "size_px": 300,
+            "at": 0.4
+          },
+          {
+            "kind": "rock",
+            "x": 0.86,
+            "at": 0.8
+          },
+          {
+            "kind": "dim",
+            "x": 0.55,
+            "y0": 0.42,
+            "y1": 0.55,
+            "text": "1.8 ม.",
+            "at": 1.6
+          },
+          {
+            "kind": "value",
+            "x": 0.55,
+            "text": "สันทราย",
+            "on": "ground",
+            "above": 150,
+            "at": 1.2
+          },
+          {
+            "kind": "check",
+            "x": 0.3,
+            "on": "free",
+            "y": 0.22,
+            "at": 2.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "gauge_tide",
+      "type": "gauge",
+      "at": {
+        "line": "L4",
+        "phrase": "ระดับน้ำ"
+      },
+      "dur": 3,
+      "params": {
+        "value": 1.8,
+        "min": 0,
+        "max": 3,
+        "unit": "ม.",
+        "decimals": 1,
+        "label": "ระดับน้ำเหนือสันทราย",
+        "pos": [
+          540,
+          500
+        ]
+      }
+    },
+    {
+      "id": "rain",
+      "type": "rain",
+      "at": {
+        "line": "L5",
+        "phrase": "ฝน"
+      },
+      "dur": 3,
+      "anchor": [
+        103,
+        10.6
+      ],
+      "params": {
+        "radius": 330
+      }
+    },
+    {
+      "id": "flow",
+      "type": "flow",
+      "at": {
+        "line": "L5",
+        "phrase": "กระแสน้ำ"
+      },
+      "dur": 3.2,
+      "params": {
+        "lines": [
+          "current1",
+          "current2"
+        ]
+      }
+    },
+    {
+      "id": "arrow_vn",
+      "type": "arrow",
+      "at": {
+        "line": "L5",
+        "phrase": "ผลักเรือ"
+      },
+      "dur": 2,
+      "params": {
+        "from": [
+          102.6,
+          10.9
+        ],
+        "to": [
+          105.2,
+          10.4
+        ],
+        "bend": -0.12
+      }
+    },
+    {
+      "id": "chain",
+      "type": "icon_chain",
+      "at": {
+        "line": "L6",
+        "phrase": "12"
+      },
+      "dur": 2.8,
+      "params": {
+        "icon": "ship",
+        "count": 12,
+        "per_row": 6,
+        "size": 70,
+        "circle": [
+          0,
+          11
+        ],
+        "label": "ราว 12 ลำ/ปี (จำลอง)",
+        "pos": [
+          540,
+          520
+        ]
+      }
+    },
+    {
+      "id": "arcs",
+      "type": "world_arcs",
+      "at": {
+        "line": "L6",
+        "phrase": "เส้นทางเดียวกัน"
+      },
+      "dur": 2.4,
+      "params": {
+        "origin": "place:port",
+        "targets": [
+          [
+            103.8,
+            1.35
+          ],
+          [
+            114.17,
+            22.3
+          ],
+          [
+            120.98,
+            14.6
+          ]
+        ]
+      }
+    },
+    {
+      "id": "measure",
+      "type": "measure",
+      "at": {
+        "line": "L1",
+        "phrase": "ในคืนเดียว"
+      },
+      "dur": 1.6,
+      "params": {
+        "from": "place:port",
+        "to": [
+          101.3,
+          12.45
+        ],
+        "text": "ช่วงแรก",
+        "value": 48,
+        "unit": "กม."
+      }
+    },
+    {
+      "id": "period",
+      "type": "period_label",
+      "at": {
+        "line": "L7",
+        "phrase": "ก่อนรุ่งเช้า"
+      },
+      "dur": 2,
+      "params": {
+        "text": "ก่อนรุ่งเช้า · 05:30"
+      }
+    },
+    {
+      "id": "ret",
+      "type": "route_draw",
+      "at": {
+        "line": "L7",
+        "phrase": "กลับมา"
+      },
+      "dur": 2.4,
+      "params": {
+        "path": [
+          [
+            103.6,
+            10.55
+          ],
+          [
+            102.35,
+            11.7
+          ],
+          [
+            100.88,
+            12.66
+          ]
+        ],
+        "dashed": true,
+        "color": "#FFD46F",
+        "draw_s": 1.6
+      }
+    },
+    {
+      "id": "ok",
+      "type": "check_mark",
+      "at": {
+        "line": "L7",
+        "phrase": "ท่าเดิม"
+      },
+      "dur": 1.8,
+      "anchor": "place:port"
+    },
+    {
+      "id": "thflag_lift",
+      "type": "pin",
+      "at": {
+        "line": "L7",
+        "phrase": "และทั้งหมด"
+      },
+      "dur": 1.2,
+      "anchor": [
+        100.88,
+        12.66
+      ],
+      "params": {
+        "radius": 10
+      }
+    }
+  ]
+}

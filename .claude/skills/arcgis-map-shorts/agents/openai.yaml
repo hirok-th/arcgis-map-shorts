@@ -1,0 +1,8 @@
+interface:
+  display_name: ArcGIS Map Shorts
+  short_description: วิดีโอสารคดีแผนที่ดาวเทียม ArcGIS + เสียง ElevenLabs + ซับไทย–อังกฤษ
+  default_prompt: ใช้ $arcgis-map-shorts plan "<หัวข้อ>" --duration 72
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: false

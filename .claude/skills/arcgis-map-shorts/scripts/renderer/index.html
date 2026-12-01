@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>arcgis-map-shorts renderer</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 600; src: url('/skill/assets/fonts/Kanit-SemiBold.ttf'); }
+  @font-face { font-family: 'Kanit'; font-weight: 500; src: url('/skill/assets/fonts/Kanit-Medium.ttf'); }
+  @font-face { font-family: 'NotoSansAMS'; font-weight: 600; src: url('/skill/assets/fonts/NotoSans-SemiBold.ttf'); }
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; overflow: hidden; background: #000; } /* pure black: any uncovered pixel is detectable by QC */
+  #worldClip { position: absolute; inset: 0; overflow: hidden; }
+  #world { position: absolute; inset: 0; transform-origin: 50% 50%; }
+  #map, #mock, #overlay { position: absolute; inset: 0; }
+  #map .esri-ui, #map .esri-attribution { display: none !important; }
+  #cross, #hud { position: absolute; inset: 0; pointer-events: none; }
+  #divider { position: absolute; background: #fff; box-shadow: 0 0 6px rgba(0,0,0,.45); display: none; }
+</style>
+<link rel="stylesheet" id="esriCss">
+</head>
+<body>
+<div id="stage">
+  <div id="worldClip"><div id="world">
+    <div id="map"></div>
+    <canvas id="mock"></canvas>
+    <canvas id="overlay"></canvas>
+  </div></div>
+  <canvas id="cross"></canvas>
+  <div id="divider"></div>
+  <canvas id="hud"></canvas>
+</div>
+<svg width="0" height="0" style="position:absolute"><filter id="dirblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur id="dirblurG" stdDeviation="0 0" edgeMode="duplicate"/></filter></svg>
+<script src="/renderer/engine.js"></script>
+<script src="/renderer/draw.js"></script>
+<script src="/renderer/flag.js"></script>
+<script src="/renderer/cross.js"></script>
+</body>
+</html>

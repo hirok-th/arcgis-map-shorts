@@ -1,0 +1,17 @@
+{
+  "name": "arcgis-map-shorts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ArcGIS World Imagery map documentary shorts: renderer, ElevenLabs voice, bilingual captions, SFX",
+  "scripts": {
+    "setup": "node scripts/setup-assets.mjs",
+    "check": "node scripts/check-env.mjs",
+    "test": "node tests/run-tests.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0",
+    "flag-icons": "^7.2.3"
+  },
+  "license": "MIT"
+}

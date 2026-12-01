@@ -1,0 +1,20 @@
+{
+  "_doc": "MOCK",
+  "sources": [
+    {
+      "id": "mock",
+      "title": "ข้อมูลจำลองสำหรับทดสอบ (ไม่ใช่ข้อเท็จจริง)",
+      "url": "about:mock",
+      "accessed": "2026-12-02"
+    }
+  ],
+  "claims": [
+    {
+      "text": "420 กม. (จำลอง)",
+      "source_id": "mock",
+      "value": 420,
+      "units": "km",
+      "certainty": "schematic"
+    }
+  ]
+}

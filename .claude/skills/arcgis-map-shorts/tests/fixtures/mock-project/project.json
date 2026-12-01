@@ -1,0 +1,294 @@
+{
+  "_doc": "MOCK TEST DATA — ข้อมูลจำลองสำหรับทดสอบสกิลเท่านั้น ไม่ใช่ข้อเท็จจริง",
+  "meta": {
+    "title": "[MOCK] เรือกลางคืน",
+    "topic": "ข้อมูลจำลองเพื่อทดสอบ",
+    "aspect": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_s": 72,
+    "tail_s": 1.2,
+    "output_name": "final.mp4",
+    "allow_custom_duration": true
+  },
+  "imagery": {
+    "provider": "arcgis-world-imagery",
+    "item_id": "10df2279f9684e4a9f6a7f08febac2a9",
+    "map_viewer": "https://www.arcgis.com/apps/mapviewer/index.html?layers=10df2279f9684e4a9f6a7f08febac2a9",
+    "metadata": "https://www.arcgis.com/sharing/rest/content/items/10df2279f9684e4a9f6a7f08febac2a9?f=pjson",
+    "mapserver": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "arcgis_js_version": "4.34",
+    "access_information": "Esri, Vantor, Earthstar Geographics, and the GIS User Community",
+    "credit_override": null,
+    "terms_reviewed": false,
+    "terms_notes": "",
+    "mock_preview": false
+  },
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_name": "ArcGIS Map Shorts - Thai Narrator",
+    "voice_id": "XIQF40QhaIi7gSvlD6pv",
+    "model_id": "eleven_v3",
+    "model_candidates": [
+      "eleven_v4",
+      "eleven_v3"
+    ],
+    "language_code": "th",
+    "tempo": 1.3,
+    "tempo_options": [
+      1.3,
+      1.35
+    ],
+    "tempo_locked_by_user": false,
+    "output_format": "mp3_44100_128",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "style": 0.35,
+      "use_speaker_boost": true
+    },
+    "lead_in_s": 0.15,
+    "persona": "ชายไทยสำเนียงไทยกลาง เสียงทุ้มกังวาน ออกเสียงชัด ดุดันแบบคุมอารมณ์ เปิดฮุกหนักแน่น เพิ่มแรงกดดันตามเนื้อหา เว้นจังหวะสั้นก่อนเฉลย ออกชื่อสถานที่ ตัวเลข หน่วย วรรณยุกต์ครบ",
+    "reference_audio": null,
+    "pronunciation_watch": [
+      "กิโลเมตร",
+      "กัมพูชา",
+      "เวียดนาม"
+    ]
+  },
+  "captions": {
+    "bilingual": true,
+    "th_font": "Kanit SemiBold",
+    "en_font": "Noto Sans SemiBold",
+    "base_color": "#FFFFFF",
+    "highlight_color": "#22E6F0",
+    "en_highlight_color": "#22E6F0",
+    "portrait": {
+      "th_size": 66,
+      "en_size": 55,
+      "th_y": 1330,
+      "gap": 24,
+      "max_w": 820,
+      "th_outline": 5.5,
+      "en_outline": 4.5
+    },
+    "landscape": {
+      "th_size": 54,
+      "en_size": 45,
+      "th_y": 900,
+      "gap": 18,
+      "max_w": 1400,
+      "th_outline": 4.5,
+      "en_outline": 3.8
+    }
+  },
+  "style": {
+    "palette": {
+      "deep": "#145468",
+      "shallow": "#61C3CB",
+      "land": "#344D29",
+      "accent_gold": "#FFD46F",
+      "object_navy": "#202C3E",
+      "rim": "#B6CBDE",
+      "sand": "#E6BD78",
+      "sand_shadow": "#825C3D"
+    },
+    "motion_blur": 0.35,
+    "perspective_px": 2200,
+    "credit": {
+      "size": 22,
+      "x": 44,
+      "y": 128,
+      "max_w": 620,
+      "align": "left"
+    }
+  },
+  "sfx": {
+    "enabled": true,
+    "hook_impact": true,
+    "master_db": 0,
+    "ambience": [
+      {
+        "name": "ocean",
+        "from": 0,
+        "to": 72,
+        "gain_db": -30
+      }
+    ],
+    "cues": [],
+    "files": {}
+  },
+  "music": {
+    "file": null,
+    "gain_db": -20,
+    "source": null,
+    "license": null
+  },
+  "flag_defaults": {
+    "mode": "fill_country",
+    "min_s": 1.5,
+    "max_s": 2.5,
+    "fill_alpha": 0.8
+  },
+  "countries": [
+    {
+      "iso2": "TH",
+      "name_th": "ไทย",
+      "aliases": [
+        "ประเทศไทย"
+      ],
+      "period": "modern"
+    },
+    {
+      "iso2": "KH",
+      "name_th": "กัมพูชา",
+      "period": "modern"
+    },
+    {
+      "iso2": "VN",
+      "name_th": "เวียดนาม",
+      "period": "modern"
+    }
+  ],
+  "places": [
+    {
+      "id": "port",
+      "name_th": "ท่าเรือ (จำลอง)",
+      "coord": [
+        100.88,
+        12.66
+      ],
+      "source_id": "mock",
+      "certainty": "schematic"
+    },
+    {
+      "id": "dest",
+      "name_th": "ปลายทาง (จำลอง)",
+      "coord": [
+        104.4,
+        10.15
+      ],
+      "source_id": "mock",
+      "certainty": "schematic"
+    }
+  ],
+  "geodata": [
+    {
+      "id": "route",
+      "type": "line",
+      "file": "data/route_mock.geojson",
+      "source_id": "mock",
+      "units": "km",
+      "date": "2026-12-02",
+      "certainty": "schematic"
+    },
+    {
+      "id": "island",
+      "type": "polygon",
+      "file": "data/island_mock.geojson",
+      "source_id": "mock",
+      "date": "2026-12-02",
+      "certainty": "schematic"
+    },
+    {
+      "id": "current1",
+      "type": "line",
+      "coordinates": [
+        [
+          102.2,
+          10.4
+        ],
+        [
+          102.9,
+          10
+        ],
+        [
+          103.7,
+          9.7
+        ],
+        [
+          104.6,
+          9.6
+        ]
+      ],
+      "source_id": "mock",
+      "certainty": "schematic"
+    },
+    {
+      "id": "current2",
+      "type": "line",
+      "coordinates": [
+        [
+          101.8,
+          10.9
+        ],
+        [
+          102.6,
+          10.6
+        ],
+        [
+          103.4,
+          10.4
+        ],
+        [
+          104.2,
+          10.5
+        ]
+      ],
+      "source_id": "mock",
+      "certainty": "schematic"
+    }
+  ],
+  "objects": {
+    "boat": {
+      "description": "เรือวิจัยจำลอง (ทดสอบมุมบน/มุมข้าง + rig)",
+      "top": "assets/objects/boat_top.svg",
+      "side": "assets/objects/boat_side.svg",
+      "size_px": 70,
+      "heading_offset_deg": 90,
+      "motion": {
+        "heading": true,
+        "bob_px": 1.5,
+        "bob_hz": 0.5,
+        "roll_deg": 4,
+        "cycle_hz": 0.6
+      },
+      "rig": {
+        "top": [
+          {
+            "id": "radar",
+            "img": "assets/objects/boat_radar.svg",
+            "pos": [
+              60,
+              140
+            ],
+            "pivot": [
+              30,
+              7
+            ],
+            "swing_deg": 60,
+            "hz": 0.5,
+            "z": "over"
+          }
+        ],
+        "side": [
+          {
+            "id": "radar_side",
+            "img": "assets/objects/boat_radar.svg",
+            "pos": [
+              211,
+              14
+            ],
+            "pivot": [
+              30,
+              7
+            ],
+            "swing_deg": 0,
+            "z": "over"
+          }
+        ]
+      }
+    }
+  }
+}

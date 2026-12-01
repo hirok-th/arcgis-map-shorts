@@ -40,6 +40,31 @@ node scripts/amp.mjs check --live    # ตรวจ FFmpeg/libass/HarfBuzz/Chrom
 
 **ถ้ารันในแอป Claude (claude.ai / แชทใน Claude Desktop) หรือ sandbox ที่ไม่มี Chrome/FFmpeg/อินเทอร์เน็ตไปยัง ArcGIS:** ทำขั้น `plan` ได้เต็มที่ในรูปไฟล์ (ค้นข้อมูล เขียน `project.json`, `script.json`, `timeline.json`, `evidence.json`, วาด SVG วัตถุ, ร่าง `plan.md`) แล้วให้ผู้ใช้ดาวน์โหลดโฟลเดอร์โปรเจกต์ไปรัน `plan`/`produce` ใน Claude Code, Codex หรือ Antigravity บนเครื่องตัวเอง — ห้ามอ้างว่าเรนเดอร์แล้วถ้ายังไม่ได้รันตัวเรนเดอร์จริง
 
+## 1.5 ความจำช่อง — อ่านก่อนเริ่มทุกครั้ง เขียนทุกครั้งที่ผู้ใช้ตัดสินใจ
+
+```bash
+node scripts/memory.mjs show                         # ค่าที่ล็อก กฎของผู้ใช้ ตอนที่ทำแล้ว คำอ่านที่แก้แล้ว
+node scripts/memory.mjs check-topic "<หัวข้อใหม่>"      # กันหัวข้อซ้ำ
+```
+
+- ถ้ายังไม่มี (`ยังไม่มีความจำช่อง`) ให้ `node scripts/memory.mjs init --dir "<โฟลเดอร์งานของผู้ใช้>/channel-memory"`
+- **กฎ/ความชอบของผู้ใช้ในความจำมีผลเหนือค่าเริ่มต้นของสกิล** — ทำตามทุกข้อ
+- หัวข้อคล้ายตอนเดิม → บอกผู้ใช้ เสนอมุมเล่าใหม่หรือเชื่อมไปยังตอนเดิม
+- `amp.mjs new` ใช้ค่าช่อง (เสียง tempo สัดส่วน พาเลต ธง ซับ SFX เงื่อนไขภาพที่ยืนยันแล้ว) กับโปรเจกต์ใหม่อัตโนมัติ; `plan` บันทึกตอนเป็น `planned`; `produce` สำเร็จ → `produced`
+- บันทึกทันทีเมื่อผู้ใช้ตัดสินใจหรือแก้งาน (ไม่ต้องรอจบคลิป):
+
+| เหตุการณ์ | คำสั่ง |
+|---|---|
+| ผู้ใช้เลือก/ล็อก tempo | `memory.mjs set voice.tempo=1.35 voice.tempo_locked_by_user=true` |
+| ผู้ใช้ยืนยันเงื่อนไข Esri | `memory.mjs set imagery.terms_reviewed=true imagery.terms_notes="<ช่องทาง/การใช้งาน>"` |
+| ผู้ใช้สั่งว่า “ไม่เอา/ต้องเป็นแบบนี้ทุกครั้ง” | `memory.mjs pref add "<กฎ>"` |
+| ฟังแล้วพบคำอ่านผิดและแก้สำเร็จ | `memory.mjs pron add <คำ> <เขียนในบทแบบนี้>` |
+| เจอปัญหา/วิธีแก้ระหว่างผลิต | `memory.mjs note add "<บันทึก>"` |
+| ผู้ใช้เผยแพร่คลิปแล้ว | `memory.mjs log <project> --status published --url <ลิงก์>` |
+
+- เขียนบทใหม่โดยใช้คำจาก `pronunciation.json` (`write_as`) แทนคำที่เคยอ่านผิด
+- ความจำเก็บเป็นไฟล์ธรรมดา (`channel.json`, `episodes.json`, `pronunciation.json`, `preferences.md`, `notes.md`) — ไม่เก็บ API key/ข้อมูลลับ รายละเอียด: [references/memory.md](references/memory.md)
+
 ## 2. สร้างโปรเจกต์ใหม่จากเทมเพลตว่าง
 
 ```bash
@@ -93,6 +118,7 @@ node scripts/amp.mjs plan "<project>"
    ขั้นนี้: ซับสองภาษาจาก timestamps ของเสียงฉบับสุดท้าย (หลัง atempo) → ผูกอีเวนต์/กล้อง/ธง/มาตรวัดกับคำพากย์จริง → SFX ตรงเฟรม → เรนเดอร์เฟรมบน ArcGIS (รอ tile โหลดครบทุกเฟรม) → ฝังซับด้วย libass → มิกซ์เสียง (duck SFX ใต้เสียงพากย์) → MP4 H.264/AAC → QC
 6. **ตรวจก่อนสรุป**: เปิด `output/contact-sheet.jpg`, `output/qc/*.jpg` และ `output/qc-report.md` ดูเองจริง — สระ/วรรณยุกต์ไทย ขอบดำระหว่างเปลี่ยนสี ป้ายชนไอคอน/เครดิต ธงยึดพิกัด วัตถุมุมบน/มุมข้างสอดคล้อง ถ้ามีปัญหาให้แก้และเรนเดอร์ใหม่ (`render --from/--to` สำหรับช่วงสั้น)
 7. **ส่งงาน**: `output/final.mp4`, `output/captions.bilingual.ass`, `output/captions.th.srt`, `output/captions.en.srt`, `output/editable-project/` และสรุปว่า **ส่วนไหนทดสอบจริงแล้ว / ส่วนไหนยังต้องตรวจ** ถ้าผลิตได้เพียงภาพ (ไม่มีเสียงจริง) ให้ระบุชัดว่าเป็น `preview.mp4`
+8. **อัปเดตความจำช่อง**: ตรวจว่าตอนนี้ถูกบันทึก (`memory.mjs show`) และบันทึกการตัดสินใจ/คำอ่าน/บทเรียนของรอบนี้ตามตารางในข้อ 1.5
 
 ## 5. กฎที่ห้ามละเลย
 
@@ -107,4 +133,4 @@ node scripts/amp.mjs plan "<project>"
 
 ## 6. อ้างอิง
 
-[arcgis](references/arcgis.md) · [ภาษาภาพ](references/visual-language.md) · [timeline + อีเวนต์](references/timeline-events.md) · [สัญญาโปรเจกต์](references/project-contract.md) · [เสียง](references/audio-voice.md) · [ซับ](references/captions.md) · [SFX](references/sfx.md) · [แพลตฟอร์ม](references/platforms.md) · [การทดสอบ](references/testing.md)
+[arcgis](references/arcgis.md) · [ภาษาภาพ](references/visual-language.md) · [timeline + อีเวนต์](references/timeline-events.md) · [สัญญาโปรเจกต์](references/project-contract.md) · [เสียง](references/audio-voice.md) · [ซับ](references/captions.md) · [SFX](references/sfx.md) · [แพลตฟอร์ม](references/platforms.md) · [การทดสอบ](references/testing.md) · [ความจำช่อง](references/memory.md)

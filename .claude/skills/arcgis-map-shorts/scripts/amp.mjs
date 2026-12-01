@@ -10,6 +10,7 @@
 //   render   <dir> [--preview] [--from s --to s] [--stills 1.5,8,20] [--mock]
 //   produce  <dir> [--duration N] [--aspect 9:16|16:9] [--tempo 1.30|1.35] [--allow-unreviewed]
 //   qc       <dir>
+//   memory                                            ความจำช่อง (ดู scripts/memory.mjs สำหรับคำสั่งแก้ไข)
 import fs from 'node:fs';
 import path from 'node:path';
 import { SKILL_DIR, parseArgs, readJSON, writeJSON, ensureDir, exists, log, warn, fmtTime, run, ffprobeDuration } from './lib/util.mjs';
@@ -18,6 +19,7 @@ import { makeCaptions } from './captions.mjs';
 import { renderSfx } from './sfx.mjs';
 import { resolveRefs, browserConfig, openRenderer, renderStills, renderVideo, mux } from './render.mjs';
 import { qc } from './qc.mjs';
+import { loadMemory, applyToProject, logEpisode, similarEpisodes, summary as memorySummary } from './memory.mjs';
 
 const a = parseArgs(process.argv.slice(2));
 const [cmd, dirArg] = a._;
@@ -58,6 +60,13 @@ async function cmdPlan() {
   const P = ctx.project, m = P.meta;
   const L = [];
   L.push(`# แผนคลิป: ${m.title}`, '', `- หัวข้อ: ${m.topic || ''}`, `- สัดส่วน ${m.aspect} · ${m.width}×${m.height} · ${m.fps} fps · เป้าหมาย ${m.duration_s}s · timing ${alignment.provisional ? '**ชั่วคราว (ยังไม่มีเสียงจริง)**' : `จากเสียงจริง @ ${alignment.tempo}×`}`, `- เสียง: ${P.voice.voice_name} (${P.voice.voice_id}) model ${P.voice.model_id} tempo ${P.voice.tempo}×`, '');
+  const mem = loadMemory();
+  if (mem) {
+    const sim = similarEpisodes(mem, `${m.title} ${m.topic || ''}`, (P.countries || []).map(c => c.name_th)).filter(r => r.ep.project !== ctx.dir);
+    L.push('## ความจำช่อง', '', `- ความจำ: \`${mem.dir}\` · ตอนก่อนหน้า ${(mem.episodes.episodes || []).length} ตอน`,
+      sim.length ? `- ⚠️ หัวข้อคล้ายตอนเดิม: ${sim.slice(0, 3).map(r => `"${r.ep.title}" (${r.ep.date}, คล้าย ${(r.score * 100) | 0}%)`).join(', ')} — เปลี่ยนมุมเล่า หรืออ้างถึงตอนเดิม` : '- ✅ ไม่ซ้ำกับตอนเดิม',
+      ...mem.prefs.split('\n').filter(l => /^\s*[-*]/.test(l)).map(l => `- กฎช่อง: ${l.replace(/^\s*[-*]\s*/, '')}`), '');
+  } else L.push('## ความจำช่อง', '', '- ยังไม่มี — `node scripts/memory.mjs init --dir <โฟลเดอร์>`', '');
   L.push('## ฮุก (5 วินาทีแรก)', '', `> ${ctx.script.lines[0]?.th}`, `> _${ctx.script.lines[0]?.en || ''}_`, '');
   L.push('## บท (ไทย / อังกฤษ)', '', '| id | ไทย | English | หยุดหลัง (ms) |', '|---|---|---|---|');
   for (const l of ctx.script.lines) L.push(`| ${l.id} | ${l.th} | ${l.en || (l.pairs || []).map(p => p.en).join(' ')} | ${l.pause_after_ms ?? 260} |`);
@@ -87,6 +96,7 @@ async function cmdPlan() {
     if (R.logs.length) L.push('', '<details><summary>browser log</summary>', '', ...R.logs.slice(0, 30).map(x => '    ' + x), '</details>');
   }
   fs.writeFileSync(path.join(out, 'plan.md'), L.join('\n'), 'utf8');
+  if (mem) { const ep = logEpisode(mem, ctx.dir); log(`ความจำช่อง: บันทึกตอน ${ep.id} [${ep.status}]`); }
   log('แผน → output/plan.md');
   if (v.errs.length) { console.error(v.errs.join('\n')); process.exitCode = 1; }
 }
@@ -155,6 +165,7 @@ async function cmdRender({ final = false } = {}) {
     mux(ctx, { video: vid, narration: narrIn, sfx: sfxIn, music: ctx.project.music?.file ? { file: path.resolve(ctx.dir, ctx.project.music.file), gain_db: ctx.project.music.gain_db } : null, ass: assUse, out: path.join(out, name), preview });
     writeJSON(path.join(out, 'render-info.json'), { file: name, preview, width: ctx.project.meta.width, height: ctx.project.meta.height, aspect: ctx.project.meta.aspect, map_mode: R.info.mode, credit: R.info.credit, status: R.info.status, alignment: { provisional: !!alignment.provisional, tempo: alignment.tempo, reviewed: !!alignment.reviewed, audio_sha256: alignment.audio_sha256 }, browser_log: R.logs.slice(0, 50), range: [from, to], rendered: new Date().toISOString() });
     if (!preview || a.bundle) bundleProject(ctx);
+    if (final && !preview) { const mem = loadMemory(); if (mem) { const ep = logEpisode(mem, ctx.dir, { status: 'produced' }); log(`ความจำช่อง: ตอน ${ep.id} → produced`); } }
     await qc(ctx.dir, { file: name });
   } finally { await R.close(); }
 }
@@ -180,7 +191,16 @@ async function main() {
       if (a.aspect) p.meta.aspect = a.aspect; if (a.duration) p.meta.duration_s = +a.duration; if (a.tempo) p.voice.tempo = +a.tempo;
       p.meta.created = new Date().toISOString().slice(0, 10);
       writeJSON(path.join(dir, 'project.json'), p);
-      log(`สร้างโปรเจกต์ว่าง → ${dir}`); break;
+      log(`สร้างโปรเจกต์ว่าง → ${dir}`);
+      {
+        const mem = loadMemory();
+        if (mem) {
+          applyToProject(mem, dir); log(`ใช้ค่าจากความจำช่อง (${mem.dir})`);
+          const sim = similarEpisodes(mem, `${a.title || ''} ${a.topic || ''}`);
+          if (sim.length) console.log('⚠️ หัวข้อคล้ายตอนเดิม:\n' + sim.slice(0, 5).map(r => `- ${r.ep.date} "${r.ep.title}" คล้าย ${(r.score * 100) | 0}%`).join('\n'));
+        }
+      }
+      break;
     }
     case 'check': { const { checkEnv } = await import('./check-env.mjs'); await checkEnv(dir, !!a.live); break; }
     case 'plan': await cmdPlan(); break;
@@ -205,6 +225,7 @@ async function main() {
       break;
     }
     case 'qc': await qc(dir, a); break;
+    case 'memory': console.log(memorySummary(loadMemory())); break;
     case 'events': console.log(EVENT_TYPES.join('\n')); break;
     default: console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).join('\n'));
   }
